@@ -7,6 +7,7 @@ all 3 gives us roughly 75 houses to work with.
 
 import csv
 import sys
+import random
 
 newyork = "15minute_data_newyork.csv"
 austin = "15minute_data_austin.csv"
@@ -103,7 +104,7 @@ def sum_ev(row):
     return sum
 
 def peak_demand(data, house_num):
-    new_row = {"dataid": 0}#{"dataid": house_num}
+    new_row = {"dataid": house_num}
     max_res =0.0
     max_ev = 0.0
 
@@ -116,7 +117,7 @@ def peak_demand(data, house_num):
         res_load = sum_res(row)
         if ev_load > max_ev:
             maxc_ev = ev_load
-            new_row = sanitize_ev(row, new_row)
+            #new_row = sanitize_ev(row, new_row)
             #print(ev_load)
             new_row["EV"] = ev_load
         if res_load > max_res:
@@ -193,6 +194,9 @@ if __name__ == '__main__':
         asc = {k: v for k, v in sorted(peak.items(), key=lambda item: item[0])}# sort
         csv_data.append(list(asc.values()))
     print("done cali")
+
+    # the data is currently ordered by location. different weather patterns
+    #random.shuffle(csv_data)
 
     to_csv()
 

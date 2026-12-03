@@ -10,14 +10,14 @@ import matplotlib.pyplot as plt
 test = 0.2
 validation = 0.2
 epochs= 150 # number of runs through our data 
-step_size = 1e-4 # how much we adjust each weight during runs 
+step_size = 1e-3 # how much we adjust each weight during runs 
 
 # makes numpy easy to read
 np.set_printoptions(precision=3, suppress=True)
 
 df = pd.read_csv("aggregate.csv")
 
-df = df.drop(columns=["dataid"])  # remove this so the model cant memorize houses
+df = df.drop(columns=["dataid", "car1"])  # remove this so the model cant memorize houses
 df = df.fillna(0)
 
 # section off input and output. EV represents ev demand which is what we want to predict 
