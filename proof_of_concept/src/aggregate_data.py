@@ -93,14 +93,15 @@ def sum_res(row):
         if k == "dataid" or k in ignore_cols or v == '' or k =="car1" or k=="car2":
             continue
         sum+= float(v)
-    #print(sum)
     return sum
 
 def sum_ev(row):
     sum = 0.0
-    if row["car1"] != '': sum += float(row["car1"])
-    #if row["car2"] != '': sum += float(row["car2"])
-    #print(f"{row} {row['car1']} {row['car2']} {sum}")
+    if row["car1"] != '': 
+        sum += float(row["car1"])
+        #print(f"house: {row['dataid']} | ev demand: {row['car1']}")
+
+    #if (int(row["dataid"]) == 27): print(sum)
     return sum
 
 def peak_demand(data, house_num):
@@ -111,19 +112,14 @@ def peak_demand(data, house_num):
     for row in data:
         #print(f"dataid: {row['dataid']} house_num: {house_num} equal: {int(row['dataid']) == house_num}")
         if int(row["dataid"]) != house_num: continue # only include the given house number
-
-        #print(f"row: {row}")
         ev_load = sum_ev(row)
         res_load = sum_res(row)
-        if ev_load > max_ev:
-            maxc_ev = ev_load
-            #new_row = sanitize_ev(row, new_row)
-            #print(ev_load)
-            new_row["EV"] = ev_load
+        max_ev = max(max_ev, ev_load)
         if res_load > max_res:
-            max_res = res_load
+            max_res = max(res_load, max_res)
             new_row = sanitize_res(row, new_row)
-    #print(new_row["EV"])
+        new_row["EV"] = max_ev
+    print(f"house: {new_row['dataid']} | ev demand: {new_row['EV']}")
     return new_row
 
 def append_to_csv(row):
@@ -147,13 +143,6 @@ def pop_bad_rows(data):
     for row in data:
         for col in ignore_cols:
             row.pop(col)
-        #row.pop("local_15min")
-        #row.pop("leg1v")
-        #row.pop("leg2v")
-        #row.pop("grid")
-        #row.pop("dataid")
-        #row.pop("car1")
-        #row.pop("car2")
         row["EV"] = 0.0
     return data
 
@@ -163,7 +152,6 @@ if __name__ == '__main__':
     data = from_csv(newyork)
     data = pop_bad_rows(data)
     data_keys = data[0]
-    #print(data_keys.keys())
     asc = {k: v for k, v in sorted(data_keys.items(), key=lambda item: item[0])}
     csv_data.append(list(asc.keys())) # add the keys
 
@@ -194,9 +182,6 @@ if __name__ == '__main__':
         asc = {k: v for k, v in sorted(peak.items(), key=lambda item: item[0])}# sort
         csv_data.append(list(asc.values()))
     print("done cali")
-
-    # the data is currently ordered by location. different weather patterns
-    #random.shuffle(csv_data)
 
     to_csv()
 

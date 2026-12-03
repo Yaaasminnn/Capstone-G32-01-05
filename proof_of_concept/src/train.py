@@ -4,13 +4,19 @@ import tensorflow as tf
 from tensorflow.keras import layers
 from sklearn.model_selection import train_test_split
 import matplotlib.pyplot as plt
+import json
 
+# read parameters from json
+# set those values 
+with open("config.json", "r") as f:
+    config = json.load(f)
 # configuration data
 # test-train-validation split
-test = 0.2
-validation = 0.2
-epochs= 150 # number of runs through our data 
-step_size = 1e-3 # how much we adjust each weight during runs 
+test = config["test_percentage"]#0.2
+validation = config["validation_percentage"]#0.2
+epochs= config["epochs"]#150 # number of runs through our data 
+step_size = config["step_size"]#1e-4 # how much we adjust each weight during runs 
+patience = config["patience"]#5
 
 # makes numpy easy to read
 np.set_printoptions(precision=3, suppress=True)
@@ -51,7 +57,7 @@ model.compile( # optimizations made during training
 # prevents overfitting
 early_stop = tf.keras.callbacks.EarlyStopping(
     monitor="val_loss",
-    patience=5,
+    patience=patience,
     restore_best_weights=True
 )
 

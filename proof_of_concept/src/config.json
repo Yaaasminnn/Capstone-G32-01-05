@@ -1,0 +1,7 @@
+{
+  "test_percentage": 0.2,
+  "validation_percentage": 0.2,
+  "epochs": 150,
+  "step_size": 1e-3,
+  "patience": 10
+}
