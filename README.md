@@ -18,20 +18,24 @@ Capstone-G32-01-05/
 ```
 
 ## Requirements
+### Training
 - [Python](https://www.python.org/downloads/)
 - [Pip](https://pip.pypa.io/en/stable/installation/)
 - [Git](https://git-scm.com/install/) (for downloading the repo, **not required**)
 
-## How to Run (Proof of Concept)
+## How to Run
 1. Download or clone the repo
 ```bash
 git clone https://github.com/Yaaasminnn/Capstone-G32-01-05.git@latest
 ```
-2. Update the working directory
+2. Open `proof_of_concept/src/index.html` in the browser of your choice to run the site
+
+### Training the Model
+3. Update the working directory
 ```bash
-cd prototype/src
+cd proof_of_concept/src
 ```
-3. Install requirements 
+4. Install requirements 
 ```bash
 pip install -r requirements.txt
 ```
@@ -39,7 +43,7 @@ OR
 ```bash
 python -m pip install -r requirements.txt
 ```
-4. Train the model and display preliminary results
+5. Train the model and display preliminary results
 ```bash
-python tf_test.py
+python train.py
 ```
