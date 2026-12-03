@@ -1,1 +1,5 @@
-prototype/src/15_minute_data_*.csv
+proof_of_concept/src/15minute_data_austin.csv
+proof_of_concept/src/15minute_data_california.csv
+proof_of_concept/src/15minute_data_newyork.csv
+proof_of_concept/src/model.keras
+proof_of_concept/src/aggregate.csv
