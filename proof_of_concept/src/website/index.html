@@ -3,20 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Subdivision Transformer Sizing Calculator (EV + Residential)</title>
+  <title>Subdivision Transformer Sizing Calculator (PyTorch ML + ElectriCities)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Subdivision Transformer Sizing Calculator</h1>
-      <p>Single-Phase Residential Transformer Sizing with EV Loads (ElectriCities Coincidence Factor Method)</p>
+      <p>Single-Phase Residential Transformer Sizing with EV Loads &amp; Dynamic PyTorch Coincidence Prediction</p>
     </header>
 
     <div class="grid">
       <!-- INPUTS -->
       <section class="card">
         <h2>1. Subdivision &amp; EV Load Inputs</h2>
+
+        <div class="form-group">
+          <label for="coincidenceMethod">Coincidence Factor Method</label>
+          <select id="coincidenceMethod">
+            <option value="pytorch" selected>PyTorch Neural Network (Dynamic NY Telemetry Model)</option>
+            <option value="table">ElectriCities Static Lookup Table</option>
+            <option value="custom">ElectriCities Table (Homes) + Custom EV CF (%)</option>
+          </select>
+          <span class="hint" id="methodHint">Uses the trained PyTorch MLP (5 &rarr; 32 &rarr; 16 &rarr; 2) to predict separate household and EV coincidence factors.</span>
+        </div>
 
         <div class="form-group">
           <label for="numHomes">Number of Connected Homes</label>
@@ -28,10 +38,10 @@
             <label for="homeSize">Average Home Size</label>
             <select id="homeSize">
               <option value="1200">Less than 1,200 sq. ft.</option>
-              <option value="1500">1,200 – 1,500 sq. ft.</option>
-              <option value="1800" selected>1,500 – 1,800 sq. ft.</option>
-              <option value="2400">1,800 – 2,400 sq. ft.</option>
-              <option value="3000">2,400 – 3,000+ sq. ft.</option>
+              <option value="1500">1,200 &ndash; 1,500 sq. ft.</option>
+              <option value="1800" selected>1,500 &ndash; 1,800 sq. ft.</option>
+              <option value="2400">1,800 &ndash; 2,400 sq. ft.</option>
+              <option value="3000">2,400 &ndash; 3,000+ sq. ft.</option>
             </select>
           </div>
 
@@ -62,25 +72,15 @@
           </div>
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="evCfMode">EV Coincidence Factor Mode</label>
-            <select id="evCfMode">
-              <option value="table" selected>Use Customer Table CF</option>
-              <option value="custom">Custom EV CF (%)</option>
-            </select>
-          </div>
-
-          <div class="form-group" id="customEvCfGroup" style="display: none;">
-            <label for="customEvCf">Custom EV Coincidence (%)</label>
-            <input type="number" id="customEvCf" min="1" max="100" value="80" />
-          </div>
+        <div class="form-group" id="customEvCfGroup" style="display: none;">
+          <label for="customEvCf">Custom EV Coincidence Factor (%)</label>
+          <input type="number" id="customEvCf" min="1" max="100" value="80" />
         </div>
 
         <div class="form-group">
-          <label for="powerFactor">System Power Factor (0.70 – 1.00)</label>
+          <label for="powerFactor">System Power Factor (0.70 &ndash; 1.00)</label>
           <input type="number" id="powerFactor" min="0.70" max="1.00" step="0.01" value="0.95" />
-          <span class="hint">Used to convert coincident kW demand into apparent power (kVA = kW / PF).</span>
+          <span class="hint">Converts coincident kW demand into apparent power (kVA = kW / PF).</span>
         </div>
       </section>
 
@@ -96,20 +96,20 @@
 
         <div class="metrics-grid">
           <div class="metric-box">
-            <div class="m-label">Coincidence Factor</div>
-            <div class="m-val" id="outCf">0.57 (57%)</div>
+            <div class="m-label">Household Coincidence Factor</div>
+            <div class="m-val" id="outHomeCf">0.46 (46%)</div>
           </div>
           <div class="metric-box">
-            <div class="m-label">Governing Coincident kVA</div>
-            <div class="m-val" id="outGovKva">87.4 kVA</div>
+            <div class="m-label">EV Coincidence Factor</div>
+            <div class="m-val" id="outEvCf">0.92 (92%)</div>
           </div>
           <div class="metric-box">
             <div class="m-label">Summer Peak Demand</div>
-            <div class="m-val" id="outSummer">71.1 kW / 74.8 kVA</div>
+            <div class="m-val" id="outSummer">70.4 kW / 74.1 kVA</div>
           </div>
           <div class="metric-box">
             <div class="m-label">Winter Peak Demand</div>
-            <div class="m-val" id="outWinter">83.0 kW / 87.4 kVA</div>
+            <div class="m-val" id="outWinter">81.4 kW / 85.7 kVA</div>
           </div>
         </div>
 
@@ -118,20 +118,20 @@
           <div class="util-item">
             <div class="util-header">
               <span>Summer Utilization (vs. 140% Max = <strong id="sumCap">105.0</strong> kVA)</span>
-              <span id="sumPct">71.2%</span>
+              <span id="sumPct">70.6%</span>
             </div>
             <div class="bar-bg">
-              <div class="bar-fill" id="sumBar" style="width: 71.2%;"></div>
+              <div class="bar-fill" id="sumBar" style="width: 70.6%;"></div>
             </div>
           </div>
 
           <div class="util-item">
             <div class="util-header">
               <span>Winter Utilization (vs. 160% Max = <strong id="winCap">120.0</strong> kVA)</span>
-              <span id="winPct">72.8%</span>
+              <span id="winPct">71.4%</span>
             </div>
             <div class="bar-bg">
-              <div class="bar-fill" id="winBar" style="width: 72.8%;"></div>
+              <div class="bar-fill" id="winBar" style="width: 71.4%;"></div>
             </div>
           </div>
         </div>
@@ -146,7 +146,7 @@
 
     <!-- REFERENCE TABLES -->
     <details class="card ref-card">
-      <summary>View ElectriCities Reference Tables Used in Calculation</summary>
+      <summary>View ElectriCities Reference Tables &amp; PyTorch Model Info</summary>
       <div class="tables-grid">
         <div>
           <h4>Peak kW Demand per Home (by Sq. Ft.)</h4>
@@ -171,7 +171,7 @@
         </div>
 
         <div>
-          <h4>Coincidence Factor by Customer Count</h4>
+          <h4>Static Coincidence Factor Table</h4>
           <table>
             <thead>
               <tr>
@@ -189,7 +189,7 @@
               <tr><td>5</td><td>0.61</td><td>15</td><td>0.42</td></tr>
               <tr><td>6</td><td>0.57</td><td>16</td><td>0.41</td></tr>
               <tr><td>7</td><td>0.54</td><td>17</td><td>0.39</td></tr>
-              <tr><td>8</td><td>0.52</td><td>18–19</td><td>0.38</td></tr>
+              <tr><td>8</td><td>0.52</td><td>18&ndash;19</td><td>0.38</td></tr>
               <tr><td>9</td><td>0.50</td><td>20+</td><td>0.37</td></tr>
               <tr><td>10</td><td>0.49</td><td></td><td></td></tr>
             </tbody>

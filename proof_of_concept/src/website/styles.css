@@ -1,4 +1,4 @@
-:root {
+ :root {
   --bg: #f4f6f9;
   --card-bg: #ffffff;
   --primary: #1b4d3e;
@@ -148,7 +148,6 @@ select:focus {
   border-color: var(--accent);
 }
 
-/* Output Styles */
 .result-banner {
   background: var(--primary-light);
   border: 1px solid var(--accent);
@@ -264,7 +263,6 @@ select:focus {
   margin-bottom: 4px;
 }
 
-/* Reference Tables */
 .ref-card summary {
   font-weight: 600;
   color: var(--primary);
