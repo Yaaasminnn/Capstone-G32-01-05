@@ -18,10 +18,10 @@ Capstone-G32-01-05/
 ```
 
 ## Requirements
+- [Git](https://git-scm.com/install/) (for downloading the repo, **not required**)
 ### Training
 - [Python](https://www.python.org/downloads/)
 - [Pip](https://pip.pypa.io/en/stable/installation/)
-- [Git](https://git-scm.com/install/) (for downloading the repo, **not required**)
 
 ## How to Run
 1. Download or clone the repo

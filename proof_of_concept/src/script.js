@@ -43,7 +43,7 @@ function calculateTransformer() {
   const customEvCf = Math.min(100, Math.max(1, parseFloat(document.getElementById("customEvCf").value) || 100)) / 100;
 
   let pf = parseFloat(document.getElementById("powerFactor").value);
-  if (isNaN(pf) || pf <= 0 || pf > 1) pf = 0.95;
+  if (isNaN(pf) || pf <= 0 || pf > 1) pf = 0.95; // Default
 
   // Toggle custom EV coincidence factor input
   document.getElementById("customEvCfGroup").style.display = evCfMode === "custom" ? "block" : "none";
