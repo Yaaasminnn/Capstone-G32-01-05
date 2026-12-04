@@ -10,6 +10,10 @@
 git clone https://github.com/Yaaasminnn/Capstone-G32-01-05.git@latest
 ```
 2. Open `proof_of_concept/src/website/index.html` in the browser of your choice to run the site
+**OR** run the following command in same location as `index.html` and visit http://localhost:8000:
+```bash
+python -m http.server 8000
+```
 
 ## Training the Model
 3. Update the working directory
