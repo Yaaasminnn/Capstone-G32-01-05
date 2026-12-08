@@ -1,22 +1,4 @@
 # Capstone-G32-01-05: Smart Transformer Sizing Tool 
-
-Please maintain the structure for any modules you add. modules should stay in the root directory
-
-## Example
-```
-Capstone-G32-01-05/
-├── README.md
-├── prototype/
-│   ├── src/
-│   └── ...
-├── final-product/
-│   ├── README.md
-│   ├── src/
-│   └── ...
-└── module-x/
-    └── ...
-```
-
 ## Requirements
 - [Git](https://git-scm.com/install/) (for downloading the repo, **not required**)
 ### Training
@@ -28,12 +10,12 @@ Capstone-G32-01-05/
 ```bash
 git clone https://github.com/Yaaasminnn/Capstone-G32-01-05.git@latest
 ```
-2. Open `proof_of_concept/src/index.html` in the browser of your choice to run the site
+2. Open `proof_of_concept/src/website/index.html` in the browser of your choice to run the site
 
 ### Training the Model
 3. Update the working directory
 ```bash
-cd proof_of_concept/src
+cd proof_of_concept/src/website
 ```
 4. Install requirements 
 ```bash
@@ -45,5 +27,5 @@ python -m pip install -r requirements.txt
 ```
 5. Train the model and display preliminary results
 ```bash
-python train.py
+python train_model.py
 ```
